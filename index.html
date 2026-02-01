@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour ma Valentine Tania 💖</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #ff6b9d 0%, #ffc3a0 100%);
+font-family: Arial, sans-serif;
+}
+.card {
+background: #fff;
+border-radius: 20px;
+padding: 40px;
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+text-align: center;
+max-width: 420px;
+width: 90%;
+position: relative;
+}
+.card img {
+max-width: 200px;
+margin-bottom: 20px;
+}
+h1 {
+color: #ff4757;
+margin-bottom: 20px;
+font-size: 26px;
+}
+.buttons {
+position: relative;
+height: 90px;
+margin-top: 20px;
+}
+button {
+padding: 15px 30px;
+font-size: 18px;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+transition: transform 0.2s ease;
+font-weight: bold;
+}
+button:hover {
+transform: scale(1.1);
+}
+#yesBtn {
+background: #ff4757;
+color: white;
+margin-right: 15px;
+}
+#yesBtn:hover {
+background: #ff3838;
+}
+#noBtn {
+background: #ddd;
+color: #333;
+position: absolute;
+transition: all 0.3s ease;
+}
+.response {
+display: none;
+animation: fadeIn 0.5s ease;
+}
+.response.show {
+display: block;
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+.response img {
+max-width: 280px;
+margin-top: 20px;
+border-radius: 10px;
+}
+.response video {
+max-width: 100%;
+margin-top: 20px;
+border-radius: 10px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+display: none;
+}
+.response video.show {
+display: block;
+}
+.response h2 {
+color: #ff4757;
+font-size: 28px;
+margin-top: 20px;
+}
+.response p {
+font-size: 18px;
+color: #333;
+}
+footer {
+margin-top: 20px;
+font-size: 14px;
+color: #777;
+}
+footer em {
+color: #ff4757;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="question">
+<img src="illustration-saint-valentin-dessinee-main_23-2149226502.jpg.jpg"
+alt="Illustration Saint-Valentin">
+<h1>KOUASSI, veux-tu être ma Valentine ? 💕</h1>
+<div class="buttons">
+<button id="yesBtn">Oui 💖</button>
+<button id="noBtn">Non 😅</button>
+</div>
+<footer>
+<p>© ARISTIDE — ton amoureux</p>
+<p><em>Le bouton « Non » ne fonctionne pas 😏</em></p>
+</footer>
+</div>
+<div class="response" id="response">
+<h2>Je t'aime 💕</h2>
+<p>Waouh… j'ai la plus belle Valentine du monde ! 😍</p>
+<img src="8f22a922daf27c3893dfc8c6b8e77d52.gif"
+alt="Célébration d'amour"
+id="gifImage">
+<video id="videoElement" muted playsinline>
+<source src="E2D25418-8981-4593-AEEA-AAC7C9BAD756.mp4" type="video/mp4">
+Votre navigateur ne supporte pas la vidéo.
+</video>
+</div>
+</div>
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const response = document.getElementById("response");
+const gif = document.getElementById("gifImage");
+const video = document.getElementById("videoElement");
+const question = document.querySelector(".question");
+const card = document.querySelector(".card");
+
+// Gestion du clic sur "Oui"
+yesBtn.addEventListener("click", () => {
+question.style.display = "none";
+response.classList.add("show");
+
+// Afficher la vidéo après 2 secondes
+setTimeout(() => {
+gif.style.display = "none";
+video.classList.add("show");
+video.play().catch(err => console.log("Erreur lecture vidéo:", err));
+}, 2000);
+
+// Cacher la vidéo après 9 secondes (total: 11 secondes)
+setTimeout(() => {
+video.pause();
+video.currentTime = 0; // Remettre la vidéo au début
+video.classList.remove("show");
+gif.style.display = "block";
+}, 11000);
+});
+
+// Fonction pour faire bouger le bouton "Non"
+function moveButton(e) {
+e.preventDefault(); // Empêcher le comportement par défaut sur mobile
+const maxX = card.offsetWidth - noBtn.offsetWidth - 80;
+const maxY = 70;
+const randomX = Math.random() * maxX;
+const randomY = Math.random() * maxY;
+noBtn.style.left = `${randomX}px`;
+noBtn.style.top = `${randomY}px`;
+}
+
+// Événements pour desktop et mobile
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("click", (e) => {
+e.preventDefault();
+moveButton(e);
+});
+</script>
+</body>
+</html>
